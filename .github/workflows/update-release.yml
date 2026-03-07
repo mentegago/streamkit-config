@@ -1,0 +1,42 @@
+name: Update Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: App type
+        required: true
+        type: choice
+        options:
+          - ttv
+          - yt
+      version:
+        description: Version number (e.g. 0.11.0)
+        required: true
+        type: string
+      download_url:
+        description: Download URL
+        required: true
+        type: string
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20
+
+      - name: Run update script
+        run: node scripts/update-release.mjs ${{ inputs.type }} ${{ inputs.version }} "${{ inputs.download_url }}"
+
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: "chore: update ${{ inputs.type }} release to v${{ inputs.version }}"
+          branch: "release/${{ inputs.type }}-v${{ inputs.version }}"
+          title: "chore: update ${{ inputs.type }} release to v${{ inputs.version }}"
+          body: "Automated release update via workflow dispatch."
+          add-paths: public/app-${{ inputs.type }}.json
