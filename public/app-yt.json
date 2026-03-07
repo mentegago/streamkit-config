@@ -3,10 +3,10 @@
     "latestBuildNumber": 0,
     "latestVersion": "0.10.1",
     "outOfDateAnnouncement": "An exciting new update is available. Click here!",
-    "currentAnnouncement": null,
+    "upToDateAnnouncement": null,
     "betaAnnouncement": null,
     "outOfDateAnnouncementUrl": null,
-    "currentAnnouncementUrl": null,
+    "upToDateAnnouncementUrl": null,
     "betaAnnouncementUrl": null,
     "downloadUrl": "TODO",
     "md5": "TODO"
