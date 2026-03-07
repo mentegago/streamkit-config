@@ -1,11 +1,11 @@
 {
   "windows": {
-    "latestVersion": "TODO",
+    "latestVersion": "0.10.1",
     "outOfDateAnnouncement": "An exciting new update is available. Click here!",
     "currentAnnouncement": null,
     "outOfDateAnnouncementUrl": null,
     "currentAnnouncementUrl": "https://github.com/mentegago/streamkit/releases/tag/0.10.1",
-    "downloadUrl": "TODO",
-    "md5": "TODO"
+    "downloadUrl": "https://github.com/mentegago/streamkit/releases/download/0.10.1/StreamKit_0.10.1_Setup.exe",
+    "md5": "5ec41ca0617d93ea2b65f62c22e5a9cf"
   }
 }
