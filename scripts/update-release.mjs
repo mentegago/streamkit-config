@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Usage: node update-release.mjs <ttv|yt> <version> <download-url>
+// Usage: node update-release.mjs <ttv|yt> <version> <build-number> <platform> <download-url>
 
 import { createHash } from "crypto";
 import { createWriteStream, readFileSync, writeFileSync, unlinkSync } from "fs";
@@ -10,10 +10,22 @@ import { fileURLToPath } from "url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const [type, version, downloadUrl] = process.argv.slice(2);
+const [type, version, buildNumber, platform, downloadUrl] = process.argv.slice(2);
 
-if (!type || !version || !downloadUrl) {
-  console.error("Usage: node update-release.mjs <ttv|yt> <version> <download-url>");
+const SUPPORTED_PLATFORMS = ["windows"];
+
+if (!type || !version || !buildNumber || !platform || !downloadUrl) {
+  console.error("Usage: node update-release.mjs <ttv|yt> <version> <build-number> <platform> <download-url>");
+  process.exit(1);
+}
+
+if (!SUPPORTED_PLATFORMS.includes(platform)) {
+  console.error(`Platform must be one of: ${SUPPORTED_PLATFORMS.join(", ")}`);
+  process.exit(1);
+}
+
+if (isNaN(Number(buildNumber)) || !Number.isInteger(Number(buildNumber))) {
+  console.error("Build number must be an integer");
   process.exit(1);
 }
 
@@ -62,9 +74,10 @@ async function main() {
     unlinkSync(tmpFile);
 
     const config = JSON.parse(readFileSync(jsonPath, "utf8"));
-    config.windows.latestVersion = version;
-    config.windows.downloadUrl = downloadUrl;
-    config.windows.md5 = md5;
+    config[platform].latestBuildNumber = Number(buildNumber);
+    config[platform].latestVersion = version;
+    config[platform].downloadUrl = downloadUrl;
+    config[platform].md5 = md5;
 
     writeFileSync(jsonPath, JSON.stringify(config, null, 2) + "\n", "utf8");
     console.log(`Updated ${jsonPath}`);

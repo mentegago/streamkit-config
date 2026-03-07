@@ -1,5 +1,6 @@
 {
   "windows": {
+    "latestBuildNumber": 0,
     "latestVersion": "0.10.1",
     "outOfDateAnnouncement": "An exciting new update is available. Click here!",
     "currentAnnouncement": null,

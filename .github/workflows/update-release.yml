@@ -11,9 +11,19 @@ on:
           - ttv
           - yt
       version:
-        description: Version number (e.g. 0.11.0)
+        description: Version string (e.g. 0.11.0)
         required: true
         type: string
+      build_number:
+        description: Build number (integer, e.g. 2)
+        required: true
+        type: string
+      platform:
+        description: Platform
+        required: true
+        type: choice
+        options:
+          - windows
       download_url:
         description: Download URL
         required: true
@@ -30,7 +40,7 @@ jobs:
           node-version: 20
 
       - name: Run update script
-        run: node scripts/update-release.mjs ${{ inputs.type }} ${{ inputs.version }} "${{ inputs.download_url }}"
+        run: node scripts/update-release.mjs ${{ inputs.type }} ${{ inputs.version }} ${{ inputs.build_number }} ${{ inputs.platform }} "${{ inputs.download_url }}"
 
       - name: Create pull request
         uses: peter-evans/create-pull-request@v8
